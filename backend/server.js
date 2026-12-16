@@ -3198,6 +3198,12 @@ app.post("/api/customer/detach-card", requireAuth, async (req, res) => {
 const normalizeEmail = (e) => (e || "").trim().toLowerCase();
 
 app.post("/api/verify/email/send", async (req, res) => {
+  // Login and signup are paused in this old app (since Oct). Old App Store
+  // installs kept retrying this route and used up the shared Resend quota,
+  // so it no longer sends anything.
+  return res.json({
+    error: "Chores is moving to a new app for school districts. Sign-in is paused in this version. Watch choresnearme.com for the new app.",
+  });
   const email = normalizeEmail(req.body.email);
   const { name } = req.body;
   if (!email) return res.json({ error: "Email is required" });
@@ -3217,7 +3223,6 @@ app.post("/api/verify/email/send", async (req, res) => {
     return res.json({ error: "Could not generate code — please try again" });
   }
 
-  console.log(`📧 Email code for ${email}: ${code}`);
 
   // Send real email via Resend if API key is configured
   let emailStatus = "no_api_key";

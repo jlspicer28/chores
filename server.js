@@ -1301,7 +1301,6 @@ app.post("/api/verify/email/send", async (req, res) => {
   const code = Math.floor(100000 + Math.random() * 900000).toString();
   emailCodes.set(email, { code, expires: Date.now() + 10 * 60 * 1000 });
 
-  console.log(`📧 Email code for ${email}: ${code}`);
 
   // Send real email via Resend if API key is configured
   if (process.env.RESEND_API_KEY) {
